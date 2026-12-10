@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spin & Win | Krishna Exclusive Garments</title>
+<meta name="claude:search" content="A mobile spin-the-wheel page for a men's and boys' clothing shop in Gorwa, Vadodara. Visitors enter their name, spin a wheel, and win 10% off or a free gift, with a coupon code valid for 7 days. Looks like a bright, festive prize wheel or lucky draw.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff7ec;--card:#ffffff;--text:#2b1d12;--muted:#7a6552;--accent:#d8421f;--a2:#f5a623;--s1:#d8421f;--s2:#f5a623;--gift:#1f8a4c;--line:#f0dcc2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1510;--card:#2a1f17;--text:#fbefe0;--muted:#c9b29a;--line:#4a3828}}
+:root[data-theme="dark"]{--bg:#1d1510;--card:#2a1f17;--text:#fbefe0;--muted:#c9b29a;--line:#4a3828}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:20px 16px 40px}
+.wrap{max-width:420px;margin:0 auto}
+h1{font-size:1.6rem;margin:6px 0 4px}
+p{margin:6px 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px}
+input{width:100%;padding:14px;font-size:1rem;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+button,.btn{display:block;width:100%;margin-top:12px;padding:14px;font-size:1.05rem;font-weight:700;border:0;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--gift)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.6}
+.stage{position:relative;width:300px;max-width:100%;aspect-ratio:1;margin:18px auto 0}
+.pointer{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:28px solid var(--text);z-index:3}
+#wheel{position:absolute;inset:0;border-radius:50%;border:6px solid var(--text);transition:transform 5s cubic-bezier(.12,.7,.1,1)}
+#wheel span{position:absolute;left:50%;top:50%;width:90px;margin-left:-45px;font-weight:800;font-size:.8rem;color:#fff;line-height:1.1}
+.hub{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--card);border:4px solid var(--text);z-index:2}
+.code{font-size:1.7rem;font-weight:900;letter-spacing:2px;background:var(--bg);border:2px dashed var(--accent);border-radius:12px;padding:10px;margin:12px 0}
+.small{font-size:.8rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎁 You found the mystery box!</h1>
+  <p>Spin &amp; win at <b>Krishna Exclusive Garments</b></p>
+
+  <div id="spinCard" class="card">
+    <div class="stage"><div class="pointer"></div><div id="wheel"></div><div class="hub"></div></div>
+    <input id="name" placeholder="Your name" autocomplete="name" style="margin-top:18px">
+    <button id="spinBtn">SPIN NOW</button>
+    <p class="small">One spin per person. Win 10% off or a surprise free gift.</p>
+  </div>
+
+  <div id="result" class="card hide">
+    <h2 id="prize" style="margin:0"></h2>
+    <p id="hello"></p>
+    <div class="code" id="code"></div>
+    <p>Valid till <b id="exp"></b> (7 days)</p>
+    <a id="wa" class="btn alt" target="_blank" rel="noopener">Send my coupon on WhatsApp</a>
+    <a class="btn ghost" href="https://maps.google.com/?cid=11322620785797705621" target="_blank" rel="noopener">📍 Get directions</a>
+    <a class="btn ghost" href="tel:+919723611663">📞 Call the shop</a>
+    <p class="small">Show this screen at the counter. Not combinable with other offers. One use only. Free gift on minimum purchase of ₹1,000.</p>
+  </div>
+
+  <p class="small" style="margin-top:20px">Radhakrishna Shopping Centre, opp. Sahyog Garden, Gorwa, Vadodara<br>Open daily 8:30 AM – 9:30 PM</p>
+</div>
+
+<script>
+(function(){
+  var N=10, SEG=360/N, SHOP="919723611663", KEY="krishna_spin_v1";
+  var wheel=document.getElementById("wheel");
+  // 9 discount slices + 1 gift slice = 90% / 10%
+  var slices=[];for(var i=0;i<N;i++)slices.push(i===4?"gift":"disc");
+  var stops=[];
+  slices.forEach(function(t,i){
+    var c=t==="gift"?"#1f8a4c":(i%2?"#f5a623":"#d8421f");
+    stops.push(c+" "+(i*SEG)+"deg "+((i+1)*SEG)+"deg");
+    var s=document.createElement("span");
+    s.innerHTML=t==="gift"?"FREE<br>GIFT 🎁":"10%<br>OFF";
+    s.style.transform="rotate("+(i*SEG+SEG/2)+"deg) translateY(-112px) translateX(0)";
+    s.style.marginTop="-10px";
+    wheel.appendChild(s);
+  });
+  wheel.style.background="conic-gradient("+stops.join(",")+")";
+
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+  function fmt(ts){return new Date(ts).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+
+  function show(d){
+    document.getElementById("spinCard").classList.add("hide");
+    document.getElementById("result").classList.remove("hide");
+    document.getElementById("prize").textContent=d.type==="gift"?"🎉 You won a FREE GIFT!":"🎉 You won 10% OFF!";
+    document.getElementById("hello").textContent="Congratulations, "+d.name+"!";
+    document.getElementById("code").textContent=d.code;
+    document.getElementById("exp").textContent=fmt(d.exp);
+    var msg="Hi Krishna Exclusive Garments! I'm "+d.name+". I won "+(d.type==="gift"?"a FREE GIFT":"10% OFF")+" on the spin & win. My coupon code is "+d.code+" (valid till "+fmt(d.exp)+").";
+    document.getElementById("wa").href="https://wa.me/"+SHOP+"?text="+encodeURIComponent(msg);
+  }
+
+  var saved=load();
+  if(saved&&saved.exp>Date.now()){show(saved)}
+
+  document.getElementById("spinBtn").onclick=function(){
+    var name=document.getElementById("name").value.trim();
+    if(!name){document.getElementById("name").focus();return}
+    var btn=this;btn.disabled=true;
+    var idx=Math.floor(Math.random()*N);           // 9/10 discount, 1/10 gift
+    var type=slices[idx];
+    var rot=360*6-(idx*SEG+SEG/2);
+    wheel.style.transform="rotate("+rot+"deg)";
+    setTimeout(function(){
+      var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r="";
+      for(var i=0;i<5;i++)r+=chars[Math.floor(Math.random()*chars.length)];
+      var d={name:name,type:type,code:"KRISHNA-"+r,exp:Date.now()+7*24*3600*1000};
+      save(d);show(d);
+    },5400);
+  };
+})();
+</script>
+</body>
+</html>
